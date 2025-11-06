@@ -1,0 +1,16 @@
+name,type,latitude,longitude,address,city,province,postal_code,eligibility_tags,notes,source,verified_at,verified_by
+Ottawa Mission,SHELTER,45.4147,-75.6972,35 Waller Street,Ottawa,ON,K1N 7G1,"shelter,men,women,no_id","Emergency shelter with meals","Ottawa Mission",2024-01-01,admin
+Salvation Army Booth Centre,SHELTER,45.4156,-75.6978,171 George Street,Ottawa,ON,K1N 5W1,"shelter,men,women,no_id","Emergency shelter","Salvation Army",2024-01-01,admin
+Cornerstone Women's Shelter,SHELTER,45.4100,-75.7000,314 Booth Street,Ottawa,ON,K1R 7K3,"shelter,women,no_id","Women's emergency shelter","Cornerstone",2024-01-01,admin
+Youth Services Bureau,SHELTER,45.4200,-75.6900,2675 Queensview Drive,Ottawa,ON,K2B 8K2,"shelter,youth,no_id","Youth emergency shelter","YSB",2024-01-01,admin
+Rideau Street Men's Shelter,SHELTER,45.4167,-75.6956,230 Murray Street,Ottawa,ON,K1N 5M5,"shelter,men,no_id","Men's emergency shelter","City of Ottawa",2024-01-01,admin
+ByWard Market Public Washroom,WASHROOM,45.4289,-75.6922,55 ByWard Market Square,Ottawa,ON,K1N 7A1,"washroom,accessible,24h","24/7 accessible public washroom","City of Ottawa",2024-01-01,admin
+Rideau Centre Washroom,WASHROOM,45.4244,-75.6911,50 Rideau Street,Ottawa,ON,K1N 9J7,"washroom,accessible","Shopping centre washroom","Rideau Centre",2024-01-01,admin
+City Hall Washroom,WASHROOM,45.4215,-75.6972,110 Laurier Avenue West,Ottawa,ON,K1P 1J1,"washroom,accessible","City Hall public washroom","City of Ottawa",2024-01-01,admin
+Confederation Park Washroom,WASHROOM,45.4244,-75.6911,Laurier Avenue and Elgin Street,Ottawa,ON,K1P 5J2,"washroom","Public park washroom","City of Ottawa",2024-01-01,admin
+Ottawa Mission Shower,SHOWER,45.4147,-75.6972,35 Waller Street,Ottawa,ON,K1N 7G1,"shower,men,women","Shower facilities","Ottawa Mission",2024-01-01,admin
+Salvation Army Shower,SHOWER,45.4156,-75.6978,171 George Street,Ottawa,ON,K1N 5W1,"shower,men,women","Shower facilities","Salvation Army",2024-01-01,admin
+Drop-In Centre,DROP_IN,45.4100,-75.7000,314 Booth Street,Ottawa,ON,K1R 7K3,"drop_in,women,no_id","Daytime drop-in centre","Cornerstone",2024-01-01,admin
+Somerset West Community Health Centre,DROP_IN,45.4000,-75.7100,55 Eccles Street,Ottawa,ON,K1R 6S3,"drop_in,accessible,no_id","Community health centre with drop-in","SWCHC",2024-01-01,admin
+Ottawa Food Bank,FOOD,45.3800,-75.7200,1317 Michael Street,Ottawa,ON,K1B 3M9,"food,no_id","Food bank","Ottawa Food Bank",2024-01-01,admin
+Shepherds of Good Hope,FOOD,45.4156,-75.6978,233 Murray Street,Ottawa,ON,K1N 5M5,"food,shelter,no_id","Meal service and shelter","Shepherds of Good Hope",2024-01-01,admin
