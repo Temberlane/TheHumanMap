@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+      - name: Install Poetry
+        run: pip install poetry==1.7.1
+      - name: Install dependencies
+        run: poetry install
+      - name: Run Ruff
+        run: poetry run ruff check app tests
+      - name: Check formatting with Black
+        run: poetry run black --check app tests
+      - name: Check import sorting with isort
+        run: poetry run isort --check-only app tests
+
+  type-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+      - name: Install Poetry
+        run: pip install poetry==1.7.1
+      - name: Install dependencies
+        run: poetry install
+      - name: Run mypy
+        run: poetry run mypy app
+
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+    env:
+      DATABASE_URL: postgresql://test:test@localhost:5432/test
+      REDIS_URL: redis://localhost:6379/0
+      TWILIO_ACCOUNT_SID: test
+      TWILIO_AUTH_TOKEN: test
+      TWILIO_PHONE_NUMBER: +1234567890
+      NOMINATIM_USER_AGENT: HumanMapOttawa/1.0
+      API_KEY: test-key
+      ENVIRONMENT: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+      - name: Install Poetry
+        run: pip install poetry==1.7.1
+      - name: Install dependencies
+        run: poetry install
+      - name: Run migrations
+        run: poetry run alembic upgrade head
+      - name: Run tests with coverage
+        run: poetry run pytest --cov=app --cov-report=xml --cov-report=term
+      - name: Check coverage
+        run: |
+          coverage=$(poetry run pytest --cov=app --cov-report=term-missing | grep TOTAL | awk '{print $NF}' | sed 's/%//')
+          if (( $(echo "$coverage < 80" | bc -l) )); then
+            echo "Coverage is below 80%: $coverage%"
+            exit 1
+          fi
